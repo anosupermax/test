@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ query }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Results for "{{ query }}"</h2>
+    <a href="/">⬅ Back</a>
+
+    <div class="grid">
+        {% for video in videos %}
+        <div class="video-card">
+            <img src="{{ video.thumbnail }}">
+            <h3>{{ video.title }}</h3>
+            <button onclick="loadVideo('{{ video.video_id }}')">
+                ▶ Play
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Custom Fullscreen Overlay -->
+<div id="player-overlay">
+    <div id="player"></div>
+    <button id="close-btn" onclick="closePlayer()">✖</button>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="{{ url_for('static', filename='js/player.js') }}"></script>
+
+</body>
+</html>
